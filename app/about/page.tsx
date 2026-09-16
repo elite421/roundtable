@@ -1,463 +1,200 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import { Target, Eye, CheckCircle2, Users, Award, Briefcase, Network } from "lucide-react";
+import { IMAGES } from "@/lib/assets";
 
-export const metadata: Metadata = {
-  title: "About Us — RTRWF",
-  description:
-    "Learn about the Round Table on Responsible Wheat Foundation — an independent, global, multi-stakeholder not-for-profit transforming the wheat sector.",
+const Node = ({
+  title,
+  subtitle,
+  tone = "green",
+  testid,
+}: {
+  title: string;
+  subtitle?: string;
+  tone?: "green" | "gold" | "cream";
+  testid: string;
+}) => {
+  const map = {
+    green: "bg-brand-green text-brand-cream",
+    gold: "bg-brand-gold text-brand-greenInk",
+    cream: "bg-white text-brand-greenInk border border-brand-rule",
+  };
+  return (
+    <div
+      data-testid={testid}
+      className={`px-5 py-4 min-w-[180px] text-center ${map[tone]} shadow-sm`}
+    >
+      <div className="font-heading text-lg leading-tight">{title}</div>
+      {subtitle && (
+        <div className="text-[10px] uppercase tracking-[0.2em] mt-1 opacity-80">
+          {subtitle}
+        </div>
+      )}
+    </div>
+  );
 };
 
-const governance = [
-  {
-    body: "General Assembly",
-    composition: "All Full Members — Annual meeting plus extraordinary meetings",
-    responsibilities:
-      "Ultimate governance authority. Approves Board, accounts, strategic plan. One vote per Full Member.",
-  },
-  {
-    body: "Board of Directors",
-    composition: "Maximum 9 directors, multi-stakeholder. Minimum 2 per category",
-    responsibilities:
-      "Sets RTRWF strategy, approves budget, oversees Secretariat, approves new standards.",
-  },
-  {
-    body: "Technical Committee",
-    composition: "12–18 members: scientists, agronomists, food safety experts, farmer reps",
-    responsibilities:
-      "Develops and revises RTRW P&Cs. Reviews scientific evidence. Manages interpretation requests.",
-  },
-  {
-    body: "Accreditation Committee",
-    composition: "6–8 experts in conformity assessment. No CB representatives allowed",
-    responsibilities:
-      "Reviews CB accreditation applications. Assesses CB performance. Recommends decisions to Board.",
-  },
-  {
-    body: "Standards Interpretation Committee",
-    composition: "4–6 TC members + 2 CB reps (non-voting)",
-    responsibilities:
-      "Issues official interpretations of standard requirements. Maintains public register.",
-  },
-  {
-    body: "Appeals & Complaints Committee",
-    composition: "3 independent experts — none with conflict of interest",
-    responsibilities:
-      "Adjudicates appeals against certification and accreditation decisions. Issues binding decisions.",
-  },
-  {
-    body: "Market & Integrity Committee",
-    composition: "5–7 trademark, supply chain, anti-fraud specialists",
-    responsibilities:
-      "Manages trademark licence programme. Approves on-pack claims. Oversees WheatTrace integrity.",
-  },
-];
-
-export default function AboutPage() {
+export default function AboutUs() {
   return (
-    <>
-      {/* Hero */}
-      <section
-        id="about-hero"
-        style={{
-          background:
-            "linear-gradient(135deg, var(--green-800) 0%, var(--green-600) 60%, var(--gold-400) 100%)",
-          paddingTop: 120,
-          paddingBottom: 80,
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        <div
-          className="blob"
-          style={{
-            width: 350,
-            height: 350,
-            background: "rgba(212, 165, 116, 0.15)",
-            top: -80,
-            right: -80,
-          }}
-        />
-        <div className="container" style={{ padding: "0 24px", position: "relative", zIndex: 1 }}>
-          <span className="badge" style={{
-            background: "rgba(255,255,255,0.12)",
-            color: "rgba(255,255,255,0.9)",
-            border: "1px solid rgba(255,255,255,0.2)",
-          }}>
-            Who We Are
+    <div data-testid="about-page">
+      {/* HEADER */}
+      <section className="bg-brand-softGreen py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <span className="text-xs uppercase tracking-[0.3em] text-brand-green font-semibold">
+            About Us
           </span>
-          <h1
-            style={{
-              fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-              fontSize: "clamp(2rem, 5vw, 3.5rem)",
-              fontWeight: 800,
-              color: "#FFFFFF",
-              marginTop: 16,
-              marginBottom: 20,
-              lineHeight: 1.1,
-              maxWidth: 700,
-            }}
-          >
-            About RTRWF
+          <h1 className="font-heading text-5xl md:text-7xl text-brand-greenInk leading-[1.05] tracking-tight mt-4 max-w-4xl">
+            Building trust into every grain.
           </h1>
-          <p
-            style={{
-              fontSize: "1.1rem",
-              color: "rgba(255,255,255,0.85)",
-              maxWidth: 650,
-              lineHeight: 1.7,
-            }}
-          >
-            An independent, global, multi-stakeholder not-for-profit organisation transforming
-            the wheat sector through rigorous sustainability standards.
+          <p className="text-lg md:text-xl text-brand-muted max-w-3xl mt-6 leading-relaxed">
+            The Round Table On Responsible Wheat Foundation is a global, multi-stakeholder, not-for-profit institution driving the transformation of wheat production into a sustainable, transparent and equitable industry.
           </p>
         </div>
       </section>
 
-      {/* Who We Are */}
-      <section id="who-we-are" className="section">
-        <div className="container" style={{ padding: "0 24px" }}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: 48,
-              alignItems: "start",
-            }}
-          >
-            <div>
-              <span className="badge badge-green">Our Story</span>
-              <h2
-                style={{
-                  fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                  fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-                  fontWeight: 800,
-                  marginTop: 16,
-                  marginBottom: 16,
-                }}
-              >
-                Who We Are
-              </h2>
-              <div className="divider" />
-              <p
-                style={{
-                  fontSize: "1rem",
-                  color: "var(--text-secondary)",
-                  lineHeight: 1.8,
-                  marginTop: 20,
-                }}
-              >
-                The Round Table on Responsible Wheat Foundation (RTRWF) is an independent, global,
-                multi-stakeholder not-for-profit organisation incorporated under Section 8 of the
-                Indian Companies Act. We exist to transform the global wheat sector through the
-                development, implementation, and independent verification of rigorous sustainability
-                standards.
+      {/* WHO WE ARE */}
+      <section data-testid="who-we-are" className="py-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-7">
+            <span className="text-xs uppercase tracking-[0.3em] text-brand-green font-semibold">
+              Who We Are
+            </span>
+            <h2 className="font-heading text-4xl md:text-5xl text-brand-greenInk mt-3 leading-tight mb-6">
+              A coalition of conviction.
+            </h2>
+            <div className="space-y-5 text-brand-muted text-base md:text-lg leading-relaxed">
+              <p>
+                Founded as a response to the mounting climate, social and economic pressures facing the global wheat sector, RTRW Foundation brings together farmers and producer organisations, processors, traders, financial institutions, civil society, researchers and consumer-facing brands under a single collaborative framework.
               </p>
-              <p
-                style={{
-                  fontSize: "1rem",
-                  color: "var(--text-secondary)",
-                  lineHeight: 1.8,
-                  marginTop: 16,
-                }}
-              >
-                Wheat is the world&apos;s most widely grown cereal crop — harvested on over 220
-                million hectares, feeding nearly 2 billion people, and underpinning the food
-                security of entire nations. Yet until RTRWF, no dedicated, multi-stakeholder,
-                independently verified global sustainability standard existed for wheat. RTRWF fills
-                that gap.
+              <p>
+                Our work is grounded in the conviction that wheat — one of the world&apos;s three most important staple crops — can and must be produced in ways that protect biodiversity, restore soils, conserve water, respect human rights, and provide dignified livelihoods to the people who grow it.
+              </p>
+              <p>
+                We are independent, non-political and globally inclusive. Our credibility rests on three principles: scientific rigour in our standards, transparency in our governance, and pluralism in our membership.
               </p>
             </div>
-
-            {/* Founding Principle card */}
-            <div
-              className="card"
-              style={{
-                background:
-                  "linear-gradient(135deg, var(--green-50), var(--cream-100))",
-                border: "1px solid var(--green-100)",
-              }}
-            >
-              <div className="icon-box icon-box-green" style={{ marginBottom: 20 }}>
-                🌿
-              </div>
-              <h3
-                style={{
-                  fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                  fontSize: "1.2rem",
-                  fontWeight: 700,
-                  marginBottom: 12,
-                }}
-              >
-                Our Founding Principle
-              </h3>
-              <p
-                style={{
-                  fontSize: "0.95rem",
-                  color: "var(--text-secondary)",
-                  lineHeight: 1.7,
-                  fontStyle: "italic",
-                }}
-              >
-                &ldquo;Responsible wheat production is not a premium niche — it is a necessity. Every
-                hectare grown sustainably reduces environmental harm, protects farmer livelihoods,
-                ensures food safety, and builds the supply chain resilience on which a food-secure
-                world depends.&rdquo;
-              </p>
-              <p
-                style={{
-                  fontSize: "0.85rem",
-                  color: "var(--text-muted)",
-                  marginTop: 12,
-                  fontWeight: 600,
-                }}
-              >
-                RTRWF sets the standard. Third-party auditors verify it. Markets reward it.
-              </p>
-            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <img
+              src={IMAGES.heroWheat}
+              alt="Golden wheat field"
+              className="w-full h-[480px] object-cover"
+            />
           </div>
         </div>
       </section>
 
-      {/* Vision & Mission */}
-      <section id="vision-mission" className="section section-alt">
-        <div className="container" style={{ padding: "0 24px" }}>
-          <div style={{ textAlign: "center", marginBottom: 48 }}>
-            <span className="badge badge-gold">What We Stand For</span>
-            <h2
-              style={{
-                fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-                fontWeight: 800,
-                marginTop: 16,
-              }}
-            >
-              Vision & Mission
-            </h2>
-            <div className="divider divider-center" />
+      {/* VISION / MISSION / OBJECTIVES */}
+      <section data-testid="vmo-section" className="bg-brand-cream py-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-testid="vision-card" className="bg-white border border-brand-rule p-10">
+            <Eye className="text-brand-gold mb-4" size={32} />
+            <span className="text-xs uppercase tracking-[0.25em] text-brand-green font-semibold">
+              Vision
+            </span>
+            <h3 className="font-heading text-3xl text-brand-greenInk mt-3 mb-4 leading-tight">
+              A world where all wheat is grown responsibly.
+            </h3>
+            <p className="text-brand-muted leading-relaxed">
+              A thriving global wheat industry that nourishes people, restores ecosystems and sustains the communities at its heart — for generations to come.
+            </p>
           </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: 32,
-            }}
-          >
-            {/* Vision */}
-            <div
-              className="card"
-              style={{
-                background: "linear-gradient(135deg, var(--green-600), var(--green-700))",
-                color: "#FFFFFF",
-                border: "none",
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                  fontSize: "0.85rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                  color: "var(--gold-300)",
-                  marginBottom: 16,
-                }}
-              >
-                Vision
-              </div>
-              <p
-                style={{
-                  fontSize: "1.05rem",
-                  lineHeight: 1.7,
-                  color: "rgba(255,255,255,0.92)",
-                  margin: 0,
-                }}
-              >
-                &ldquo;A world in which every grain of wheat is grown responsibly — sustaining
-                people, communities, and the natural systems upon which all agriculture depends, now
-                and for generations to come.&rdquo;
-              </p>
-            </div>
-
-            {/* Mission */}
-            <div
-              className="card"
-              style={{
-                background: "linear-gradient(135deg, var(--gold-400), var(--gold-500))",
-                color: "#FFFFFF",
-                border: "none",
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                  fontSize: "0.85rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.06em",
-                  textTransform: "uppercase",
-                  color: "var(--green-800)",
-                  marginBottom: 16,
-                }}
-              >
-                Mission
-              </div>
-              <p
-                style={{
-                  fontSize: "1.05rem",
-                  lineHeight: 1.7,
-                  color: "rgba(255,255,255,0.95)",
-                  margin: 0,
-                }}
-              >
-                To set, verify, and continuously improve the global standard for responsible wheat
-                production — through science-based requirements, independent third-party
-                certification, multi-stakeholder governance, and transparent impact monitoring.
-              </p>
-            </div>
+          <div data-testid="mission-card" className="bg-brand-green text-brand-cream p-10">
+            <Target className="text-brand-gold mb-4" size={32} />
+            <span className="text-xs uppercase tracking-[0.25em] text-brand-gold font-semibold">
+              Mission
+            </span>
+            <h3 className="font-heading text-3xl mt-3 mb-4 leading-tight">
+              Convene, standardise, certify, scale.
+            </h3>
+            <p className="text-brand-cream/85 leading-relaxed">
+              To convene the global wheat value chain around credible standards, robust certification and accessible training that mainstream responsible practices from farm to fork.
+            </p>
+          </div>
+          <div data-testid="objectives-card" className="bg-white border border-brand-rule p-10">
+            <CheckCircle2 className="text-brand-gold mb-4" size={32} />
+            <span className="text-xs uppercase tracking-[0.25em] text-brand-green font-semibold">
+              Objectives
+            </span>
+            <ul className="mt-3 space-y-3 text-brand-muted text-sm leading-relaxed">
+              <li className="flex gap-2">
+                <span className="text-brand-gold font-bold">01</span> Develop and maintain the global RTRW Standard.
+              </li>
+              <li className="flex gap-2">
+                <span className="text-brand-gold font-bold">02</span> Operate a credible certification & accreditation system.
+              </li>
+              <li className="flex gap-2">
+                <span className="text-brand-gold font-bold">03</span> Train producers, auditors, consultants and industry.
+              </li>
+              <li className="flex gap-2">
+                <span className="text-brand-gold font-bold">04</span> Promote responsible sourcing in global markets.
+              </li>
+              <li className="flex gap-2">
+                <span className="text-brand-gold font-bold">05</span> Drive research, transparency and continuous improvement.
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Governance */}
-      <section id="governance" className="section">
-        <div className="container" style={{ padding: "0 24px" }}>
-          <div style={{ textAlign: "center", marginBottom: 48 }}>
-            <span className="badge badge-green">Transparent Governance</span>
-            <h2
-              style={{
-                fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-                fontWeight: 800,
-                marginTop: 16,
-              }}
-            >
-              How RTRWF Is Governed
+      {/* GOVERNANCE TREE */}
+      <section
+        data-testid="governance-section"
+        className="py-24 md:py-32 bg-brand-greenInk text-brand-cream relative overflow-hidden grain"
+      >
+        <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-xs uppercase tracking-[0.3em] text-brand-gold">
+              Governance Structure
+            </span>
+            <h2 className="font-heading text-4xl md:text-6xl mt-3 leading-tight">
+              How we are organised.
             </h2>
-            <div className="divider divider-center" />
-            <p
-              style={{
-                fontSize: "1rem",
-                color: "var(--text-secondary)",
-                maxWidth: 700,
-                margin: "16px auto 0",
-                lineHeight: 1.7,
-              }}
-            >
-              RTRWF operates under transparent, multi-stakeholder governance. No single stakeholder
-              group holds a majority vote at any governance level.
+            <p className="text-brand-cream/70 mt-5">
+              A balanced, transparent governance model designed to ensure every stakeholder group has an equitable voice.
             </p>
           </div>
 
-          <div style={{ overflowX: "auto" }}>
-            <table className="data-table" id="governance-table">
-              <thead>
-                <tr>
-                  <th>Governance Body</th>
-                  <th>Composition</th>
-                  <th>Core Responsibilities</th>
-                </tr>
-              </thead>
-              <tbody>
-                {governance.map((row) => (
-                  <tr key={row.body}>
-                    <td style={{ fontWeight: 600, color: "var(--green-600)", whiteSpace: "nowrap" }}>
-                      {row.body}
-                    </td>
-                    <td>{row.composition}</td>
-                    <td>{row.responsibilities}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="flex flex-col items-center gap-0">
+            {/* L1 General Assembly */}
+            <Node testid="gov-assembly" title="General Assembly" subtitle="All Members" tone="gold" />
+            <div className="w-px h-8 bg-brand-gold" />
+            {/* L2 Board */}
+            <Node testid="gov-board" title="Board of Directors" subtitle="Elected Representatives" tone="green" />
+            <div className="w-px h-8 bg-brand-gold" />
+            {/* L3 Three branches */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-16 w-full max-w-5xl relative">
+              <div className="flex flex-col items-center tree-line">
+                <Node testid="gov-tech" title="Technical Committee" subtitle="Standards & Assurance" tone="cream" />
+                <div className="w-px h-6 bg-brand-gold" />
+                <Node testid="gov-tech-wg" title="Working Groups" subtitle="Smallholder · Climate · Water" tone="cream" />
+              </div>
+              <div className="flex flex-col items-center tree-line">
+                <Node testid="gov-secretariat" title="Secretariat" subtitle="Executive Operations" tone="cream" />
+                <div className="w-px h-6 bg-brand-gold" />
+                <Node testid="gov-departments" title="Programme Teams" subtitle="Training · Outreach · M&E" tone="cream" />
+              </div>
+              <div className="flex flex-col items-center tree-line">
+                <Node testid="gov-advisory" title="Advisory Council" subtitle="Independent Experts" tone="cream" />
+                <div className="w-px h-6 bg-brand-gold" />
+                <Node testid="gov-panels" title="Review Panels" subtitle="Science · Ethics · Audit" tone="cream" />
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* WheatTrace */}
-      <section id="wheattrace" className="section section-dark">
-        <div className="container" style={{ padding: "0 24px", textAlign: "center" }}>
-          <span className="badge" style={{
-            background: "rgba(255,255,255,0.1)",
-            color: "rgba(255,255,255,0.9)",
-            border: "1px solid rgba(255,255,255,0.2)",
-          }}>
-            Digital Traceability
-          </span>
-          <h2
-            style={{
-              fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-              fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-              fontWeight: 800,
-              color: "#FFFFFF",
-              marginTop: 16,
-              marginBottom: 20,
-            }}
-          >
-            WheatTrace Platform
-          </h2>
-          <div className="divider divider-center" />
-          <p
-            style={{
-              fontSize: "1.05rem",
-              color: "rgba(255,255,255,0.85)",
-              maxWidth: 700,
-              margin: "20px auto 40px",
-              lineHeight: 1.7,
-            }}
-          >
-            WheatTrace (trace.rtrw.in) is RTRWF&apos;s open-access digital traceability platform. Every
-            certificate, transaction, and volume balance is publicly searchable — giving buyers,
-            retailers, and consumers real-time confidence.
-          </p>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-              gap: 16,
-              maxWidth: 800,
-              margin: "0 auto",
-            }}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-20">
             {[
-              "Find certified farms",
-              "Verify certificates",
-              "Track certified volumes",
-              "Confirm claims",
-              "Download audit summaries",
-            ].map((feature) => (
-              <div
-                key={feature}
-                style={{
-                  background: "rgba(255,255,255,0.06)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  borderRadius: "var(--radius-md)",
-                  padding: "16px",
-                  fontSize: "0.9rem",
-                  color: "rgba(255,255,255,0.85)",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                }}
-              >
-                <span style={{ color: "var(--gold-300)" }}>→</span>
-                {feature}
+              { Icon: Users, label: "Member-driven" },
+              { Icon: Award, label: "Independent oversight" },
+              { Icon: Briefcase, label: "Professional secretariat" },
+              { Icon: Network, label: "Stakeholder balance" },
+            ].map(({ Icon, label }, i) => (
+              <div key={i} className="flex items-center gap-3 border-t border-brand-cream/15 pt-4">
+                <Icon className="text-brand-gold" size={20} />
+                <span className="text-sm text-brand-cream/80">{label}</span>
               </div>
             ))}
           </div>
-
-          <div style={{ marginTop: 40 }}>
-            <Link
-              href="https://trace.rtrw.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-gold"
-            >
-              Visit trace.rtrw.in
-            </Link>
-          </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

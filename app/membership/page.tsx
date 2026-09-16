@@ -1,575 +1,348 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Membership — RTRWF",
-  description:
-    "Join the Round Table on Responsible Wheat Foundation. Membership gives all wheat value chain stakeholders a genuine seat at the table.",
-};
+import { useState } from "react";
+import axios from "axios";
+import { toast } from "sonner";
+import { Check, ArrowRight, Sparkles, Globe, Award, BookOpen } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { IMAGES } from "@/lib/assets";
 
-const memberCategories = [
-  {
-    title: "Producing Members",
-    icon: "🌾",
-    desc: "Farmer organisations, cooperatives, producer associations, and agri-businesses. Core voice on production standards and farmer welfare requirements.",
-    examples: [
-      "Farmer cooperatives & FPOs",
-      "Producer associations",
-      "Agri-businesses & estates",
-      "Seed grower networks",
-    ],
-    gradient: "linear-gradient(135deg, #2E7D32, #43A047)",
-    tagColor: "#2E7D32",
-    tagBg: "#E8F5E9",
-  },
-  {
-    title: "Industry Members",
-    icon: "🏭",
-    desc: "Grain traders, millers, food manufacturers, retailers, and food service companies. Shape supply chain and Chain of Custody requirements.",
-    examples: [
-      "Grain traders & exporters",
-      "Flour millers & processors",
-      "Food manufacturers & bakeries",
-      "Retailers & food service chains",
-    ],
-    gradient: "linear-gradient(135deg, #C8956C, #D4A574)",
-    tagColor: "#A0713D",
-    tagBg: "#FFF8E1",
-  },
-  {
-    title: "Civil Society Members",
-    icon: "🌍",
-    desc: "NGOs, research institutions, academic bodies, and development organisations. Represent environmental, social, and food security interests.",
-    examples: [
-      "Environmental NGOs",
-      "Research institutions",
-      "Academic bodies & universities",
-      "Development organisations",
-    ],
-    gradient: "linear-gradient(135deg, #1565C0, #42A5F5)",
-    tagColor: "#1565C0",
-    tagBg: "#E3F2FD",
-  },
-  {
-    title: "Government Members",
-    icon: "🏛️",
-    desc: "National and sub-national agricultural ministries, food safety agencies, and international governmental bodies.",
-    examples: [
-      "Agricultural ministries",
-      "Food safety agencies",
-      "Sub-national agriculture departments",
-      "International governmental bodies",
-    ],
-    gradient: "linear-gradient(135deg, #6A1B9A, #AB47BC)",
-    tagColor: "#6A1B9A",
-    tagBg: "#F3E5F5",
-  },
+const CATEGORIES = [
+  "Producer / Producer Group",
+  "Processor / Miller",
+  "Trader",
+  "Brand / Retailer",
+  "Civil Society / NGO",
+  "Research / Academia",
+  "Financial Institution",
+  "Associate / Individual",
+];
+
+const INDUSTRIES = [
+  "Wheat Farming",
+  "Flour Milling",
+  "Bakery & Foodservice",
+  "Trading & Logistics",
+  "Consumer Brands",
+  "Inputs & Agritech",
+  "Finance & Insurance",
+  "NGO / Research",
+  "Other",
 ];
 
 const benefits = [
   {
-    title: "Shape the Standard",
-    desc: "Participate in standards development, public consultations, and Technical Committee reviews. Your expertise directly influences the RTRW Production Standard.",
-    icon: "📝",
+    Icon: Globe,
+    t: "Global Network",
+    d: "Direct access to a worldwide multi-stakeholder community of wheat value-chain leaders.",
   },
   {
-    title: "Vote at the General Assembly",
-    desc: "Full Members hold one vote each at the General Assembly — the ultimate governance authority of RTRWF. No single stakeholder group holds a majority.",
-    icon: "🗳️",
+    Icon: Award,
+    t: "Influence the Standard",
+    d: "Participate in technical committees shaping the RTRW Standard and certification system.",
   },
   {
-    title: "Early Access to Revisions",
-    desc: "Receive advance access to standards revisions, new module consultations, and policy updates before public release.",
-    icon: "📢",
+    Icon: BookOpen,
+    t: "Knowledge & Training",
+    d: "Members-only research, sectoral data and discounted training programmes.",
   },
   {
-    title: "Membership Status Recognition",
-    desc: "Display RTRWF membership status in communications, reports, and marketing materials. Demonstrate your commitment to responsible wheat.",
-    icon: "🏅",
-  },
-  {
-    title: "Network & Collaborate",
-    desc: "Connect with stakeholders across the wheat value chain at annual meetings, regional workshops, and working groups.",
-    icon: "🤝",
-  },
-  {
-    title: "Impact & Reporting",
-    desc: "Access WheatTrace data and RTRWF impact reports to support your own sustainability reporting and SDG alignment.",
-    icon: "📊",
+    Icon: Sparkles,
+    t: "Market Recognition",
+    d: "Use of the RTRW member mark and inclusion in our verified member directory.",
   },
 ];
 
-const processSteps = [
-  {
-    num: "01",
-    title: "Express Interest",
-    desc: "Contact RTRWF via email at info@rtrw.in or through the membership enquiry form. Our Secretariat will confirm your eligibility and stakeholder category.",
-    icon: "✉️",
-  },
-  {
-    num: "02",
-    title: "Submit Application",
-    desc: "Complete the formal membership application form, including organisational details, stakeholder category declaration, and commitment to the RTRWF Code of Conduct.",
-    icon: "📋",
-  },
-  {
-    num: "03",
-    title: "Board Review",
-    desc: "The Board of Directors reviews applications to ensure balanced multi-stakeholder representation. Applications are typically processed within 30 days.",
-    icon: "👥",
-  },
-  {
-    num: "04",
-    title: "Welcome & Onboarding",
-    desc: "Upon approval, receive your membership certificate, WheatTrace access credentials, and invitation to the next General Assembly and working groups.",
-    icon: "🎉",
-  },
-];
+export default function Membership() {
+  const [form, setForm] = useState({
+    organization_name: "",
+    membership_category: "",
+    industry_type: "",
+    contact_person: "",
+    phone: "",
+    email: "",
+    country: "",
+    message: "",
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-export default function MembershipPage() {
+  const update = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (
+      !form.organization_name ||
+      !form.membership_category ||
+      !form.industry_type ||
+      !form.contact_person ||
+      !form.phone ||
+      !form.email
+    ) {
+      toast.error("Please fill in all required fields.");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      await axios.post("/api/membership", form);
+      toast.success(
+        "Application received! Our team will be in touch within 5–7 business days."
+      );
+      setSubmitted(true);
+      setForm({
+        organization_name: "",
+        membership_category: "",
+        industry_type: "",
+        contact_person: "",
+        phone: "",
+        email: "",
+        country: "",
+        message: "",
+      });
+    } catch {
+      toast.error("Unable to submit. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <>
-      {/* Hero */}
-      <section
-        id="membership-hero"
-        style={{
-          background:
-            "linear-gradient(135deg, var(--green-800) 0%, var(--green-600) 60%, var(--gold-400) 100%)",
-          paddingTop: 120,
-          paddingBottom: 80,
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        <div
-          className="blob"
-          style={{
-            width: 350,
-            height: 350,
-            background: "rgba(212,165,116,0.15)",
-            top: -80,
-            left: -80,
-          }}
-        />
-        <div
-          className="blob"
-          style={{
-            width: 200,
-            height: 200,
-            background: "rgba(255,255,255,0.08)",
-            bottom: -40,
-            right: "10%",
-          }}
-        />
-        <div className="container" style={{ padding: "0 24px", position: "relative", zIndex: 1 }}>
-          <span className="badge" style={{
-            background: "rgba(255,255,255,0.12)",
-            color: "rgba(255,255,255,0.9)",
-            border: "1px solid rgba(255,255,255,0.2)",
-          }}>
-            Multi-Stakeholder Governance
+    <div data-testid="membership-page">
+      <section className="bg-brand-softGreen py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <span className="text-xs uppercase tracking-[0.3em] text-brand-green font-semibold">
+            Membership
           </span>
-          <h1
-            style={{
-              fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-              fontSize: "clamp(2rem, 5vw, 3.5rem)",
-              fontWeight: 800,
-              color: "#FFFFFF",
-              marginTop: 16,
-              marginBottom: 20,
-              lineHeight: 1.1,
-              maxWidth: 700,
-            }}
-          >
-            Join the Round Table
+          <h1 className="font-heading text-5xl md:text-7xl text-brand-greenInk leading-[1.05] tracking-tight mt-4 max-w-4xl">
+            Take your seat at the round table.
           </h1>
-          <p
-            style={{
-              fontSize: "1.1rem",
-              color: "rgba(255,255,255,0.85)",
-              maxWidth: 650,
-              lineHeight: 1.7,
-            }}
-          >
-            RTRWF membership gives all wheat value chain stakeholders a genuine seat at the table.
-            Shape the standard, vote at the General Assembly, and demonstrate your commitment to
-            responsible wheat production.
+          <p className="text-lg text-brand-muted max-w-2xl mt-6">
+            RTRW Foundation membership is open to organisations and individuals committed to the responsible transformation of the global wheat industry.
           </p>
         </div>
       </section>
 
-      {/* Member Categories */}
-      <section id="member-categories" className="section">
-        <div className="container" style={{ padding: "0 24px" }}>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <span className="badge badge-green">Four Constituencies</span>
-            <h2
-              style={{
-                fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-                fontWeight: 800,
-                marginTop: 16,
-              }}
-            >
-              Membership Categories
+      <section className="py-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          {/* LEFT: Benefits */}
+          <div className="lg:col-span-5">
+            <h2 className="font-heading text-4xl md:text-5xl text-brand-greenInk leading-tight mb-6">
+              Why join.
             </h2>
-            <div className="divider divider-center" />
-            <p style={{ color: "var(--text-secondary)", maxWidth: 650, margin: "12px auto 0", lineHeight: 1.7 }}>
-              RTRWF ensures balanced representation. No single stakeholder group holds a majority
-              vote at any governance level.
+            <p className="text-brand-muted leading-relaxed mb-10">
+              Members co-shape the future of responsible wheat — and gain the tools, recognition and connections to lead it in their own market.
+            </p>
+            <div className="space-y-6">
+              {benefits.map(({ Icon, t, d }, i) => (
+                <div key={i} className="flex gap-4">
+                  <div className="w-12 h-12 flex-shrink-0 bg-brand-green text-brand-cream flex items-center justify-center">
+                    <Icon size={22} />
+                  </div>
+                  <div>
+                    <h4 className="font-heading text-xl text-brand-greenInk">{t}</h4>
+                    <p className="text-sm text-brand-muted leading-relaxed mt-1">{d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-10 p-6 bg-brand-softGold border-l-4 border-brand-gold">
+              <p className="text-sm text-brand-greenInk leading-relaxed">
+                <strong>Note:</strong> Membership categories are open to a broad spectrum of stakeholders. Our secretariat will contact you to confirm category fit and provide further information after we review your application.
+              </p>
+            </div>
+          </div>
+
+          {/* RIGHT: Form */}
+          <div className="lg:col-span-7">
+            <div
+              data-testid="membership-form-wrap"
+              className="bg-white border border-brand-rule p-8 md:p-12"
+            >
+              {submitted ? (
+                <div data-testid="membership-success" className="text-center py-12">
+                  <div className="w-16 h-16 mx-auto bg-brand-green text-brand-cream flex items-center justify-center mb-6">
+                    <Check size={32} />
+                  </div>
+                  <h3 className="font-heading text-3xl text-brand-greenInk">
+                    Application received.
+                  </h3>
+                  <p className="text-brand-muted mt-3 max-w-md mx-auto">
+                    Thank you for stepping up. We will reach out within 5–7 business days with next steps.
+                  </p>
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    data-testid="submit-another"
+                    className="mt-8 text-brand-green border-b border-brand-green pb-1 cursor-pointer"
+                  >
+                    Submit another application
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={submit} className="space-y-6">
+                  <div>
+                    <span className="text-xs uppercase tracking-[0.3em] text-brand-green font-semibold">
+                      Application Form
+                    </span>
+                    <h3 className="font-heading text-3xl text-brand-greenInk mt-2">
+                      Tell us about your organisation
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <Label htmlFor="org">Organization Name *</Label>
+                      <Input
+                        id="org"
+                        data-testid="input-org"
+                        value={form.organization_name}
+                        onChange={(e) => update("organization_name", e.target.value)}
+                        placeholder="Acme Wheat Ltd."
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label>Membership Category *</Label>
+                      <Select
+                        value={form.membership_category}
+                        onValueChange={(v) => update("membership_category", v)}
+                      >
+                        <SelectTrigger data-testid="select-category">
+                          <SelectValue placeholder="Select category" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {CATEGORIES.map((c) => (
+                            <SelectItem key={c} value={c} data-testid={`cat-${c}`}>
+                              {c}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label>Type of Industry *</Label>
+                      <Select
+                        value={form.industry_type}
+                        onValueChange={(v) => update("industry_type", v)}
+                      >
+                        <SelectTrigger data-testid="select-industry">
+                          <SelectValue placeholder="Select industry" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {INDUSTRIES.map((c) => (
+                            <SelectItem key={c} value={c} data-testid={`ind-${c}`}>
+                              {c}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <Label htmlFor="country">Country</Label>
+                      <Input
+                        id="country"
+                        data-testid="input-country"
+                        value={form.country}
+                        onChange={(e) => update("country", e.target.value)}
+                        placeholder="India"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="contact">Contact Person *</Label>
+                      <Input
+                        id="contact"
+                        data-testid="input-contact"
+                        value={form.contact_person}
+                        onChange={(e) => update("contact_person", e.target.value)}
+                        placeholder="Full name"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="phone">Phone *</Label>
+                      <Input
+                        id="phone"
+                        data-testid="input-phone"
+                        value={form.phone}
+                        onChange={(e) => update("phone", e.target.value)}
+                        placeholder="+00 0000 000 000"
+                        required
+                      />
+                    </div>
+                    <div className="md:col-span-2">
+                      <Label htmlFor="email">Email *</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        data-testid="input-email"
+                        value={form.email}
+                        onChange={(e) => update("email", e.target.value)}
+                        placeholder="contact@organisation.org"
+                        required
+                      />
+                    </div>
+                    <div className="md:col-span-2">
+                      <Label htmlFor="message">Message (optional)</Label>
+                      <Textarea
+                        id="message"
+                        data-testid="input-message"
+                        value={form.message}
+                        onChange={(e) => update("message", e.target.value)}
+                        placeholder="Tell us about your interest in joining RTRW..."
+                        rows={4}
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    data-testid="submit-membership"
+                    disabled={submitting}
+                    className="w-full inline-flex items-center justify-center gap-2 bg-brand-green text-brand-cream px-8 py-4 font-medium hover:bg-brand-greenDark transition-colors disabled:opacity-60 cursor-pointer"
+                  >
+                    {submitting ? (
+                      "Submitting..."
+                    ) : (
+                      <>
+                        Submit Application <ArrowRight size={18} />
+                      </>
+                    )}
+                  </button>
+                  <p className="text-xs text-brand-muted text-center">
+                    By submitting, you agree to be contacted by the RTRW secretariat regarding your application.
+                  </p>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-brand-cream py-16">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-4 gap-6">
+          <img
+            src={IMAGES.meeting}
+            alt="Members meeting"
+            className="w-full h-64 object-cover md:col-span-2"
+          />
+          <div className="md:col-span-2 flex flex-col justify-center">
+            <h3 className="font-heading text-3xl md:text-4xl text-brand-greenInk leading-tight">
+              Multi-stakeholder by design.
+            </h3>
+            <p className="text-brand-muted mt-3 leading-relaxed">
+              Producers, processors, brands, NGOs and researchers — every voice has equal standing at our round table.
             </p>
           </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: 28,
-            }}
-          >
-            {memberCategories.map((cat) => (
-              <div
-                key={cat.title}
-                className="card"
-                style={{ position: "relative", overflow: "hidden" }}
-              >
-                <div
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: 4,
-                    background: cat.gradient,
-                  }}
-                />
-                <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
-                  <div
-                    style={{
-                      width: 52,
-                      height: 52,
-                      borderRadius: 14,
-                      background: cat.gradient,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontSize: "1.5rem",
-                      flexShrink: 0,
-                    }}
-                  >
-                    {cat.icon}
-                  </div>
-                  <h3
-                    style={{
-                      fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                      fontSize: "1.15rem",
-                      fontWeight: 700,
-                      margin: 0,
-                    }}
-                  >
-                    {cat.title}
-                  </h3>
-                </div>
-                <p
-                  style={{
-                    fontSize: "0.9rem",
-                    color: "var(--text-secondary)",
-                    lineHeight: 1.7,
-                    marginBottom: 20,
-                  }}
-                >
-                  {cat.desc}
-                </p>
-                <div
-                  style={{
-                    fontSize: "0.75rem",
-                    fontWeight: 600,
-                    color: "var(--text-muted)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.04em",
-                    marginBottom: 10,
-                  }}
-                >
-                  Examples
-                </div>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                  {cat.examples.map((ex) => (
-                    <li
-                      key={ex}
-                      style={{
-                        padding: "8px 0",
-                        fontSize: "0.85rem",
-                        color: "var(--text-secondary)",
-                        borderBottom: "1px solid var(--border-light)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 8,
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: 6,
-                          height: 6,
-                          borderRadius: "50%",
-                          background: cat.gradient,
-                          flexShrink: 0,
-                        }}
-                      />
-                      {ex}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
-
-      {/* Benefits */}
-      <section id="membership-benefits" className="section section-alt">
-        <div className="container" style={{ padding: "0 24px" }}>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <span className="badge badge-gold">Why Join</span>
-            <h2
-              style={{
-                fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-                fontWeight: 800,
-                marginTop: 16,
-              }}
-            >
-              Membership Benefits
-            </h2>
-            <div className="divider divider-center" />
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: 24,
-            }}
-          >
-            {benefits.map((b) => (
-              <div key={b.title} className="card" style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
-                <div
-                  style={{
-                    width: 52,
-                    height: 52,
-                    borderRadius: 14,
-                    background: "var(--green-50)",
-                    border: "1px solid var(--green-100)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "1.4rem",
-                    flexShrink: 0,
-                  }}
-                >
-                  {b.icon}
-                </div>
-                <div>
-                  <h3
-                    style={{
-                      fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                      fontSize: "1.05rem",
-                      fontWeight: 700,
-                      marginBottom: 8,
-                    }}
-                  >
-                    {b.title}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: "0.9rem",
-                      color: "var(--text-secondary)",
-                      lineHeight: 1.7,
-                      margin: 0,
-                    }}
-                  >
-                    {b.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How to Join — Process Steps */}
-      <section id="join-process" className="section">
-        <div className="container" style={{ padding: "0 24px" }}>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <span className="badge badge-green">Application Process</span>
-            <h2
-              style={{
-                fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-                fontWeight: 800,
-                marginTop: 16,
-              }}
-            >
-              How to Become a Member
-            </h2>
-            <div className="divider divider-center" />
-          </div>
-
-          <div
-            style={{
-              maxWidth: 800,
-              margin: "0 auto",
-              display: "flex",
-              flexDirection: "column",
-              gap: 0,
-            }}
-          >
-            {processSteps.map((step, i) => (
-              <div
-                key={step.num}
-                style={{
-                  display: "flex",
-                  gap: 24,
-                  position: "relative",
-                  paddingBottom: i < processSteps.length - 1 ? 40 : 0,
-                }}
-              >
-                {/* Vertical line + circle */}
-                <div
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    flexShrink: 0,
-                  }}
-                >
-                  <div className="step-circle">{step.icon}</div>
-                  {i < processSteps.length - 1 && (
-                    <div
-                      style={{
-                        width: 2,
-                        flex: 1,
-                        background:
-                          "linear-gradient(180deg, var(--green-200), var(--green-100))",
-                        marginTop: 8,
-                      }}
-                    />
-                  )}
-                </div>
-
-                {/* Content */}
-                <div className="card" style={{ flex: 1 }}>
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 10,
-                      marginBottom: 8,
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                        fontSize: "0.75rem",
-                        fontWeight: 700,
-                        color: "var(--green-500)",
-                        letterSpacing: "0.04em",
-                      }}
-                    >
-                      STEP {step.num}
-                    </span>
-                  </div>
-                  <h3
-                    style={{
-                      fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                      fontSize: "1.15rem",
-                      fontWeight: 700,
-                      marginBottom: 8,
-                    }}
-                  >
-                    {step.title}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: "0.9rem",
-                      color: "var(--text-secondary)",
-                      lineHeight: 1.7,
-                      margin: 0,
-                    }}
-                  >
-                    {step.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="section section-dark" style={{ textAlign: "center" }}>
-        <div className="container" style={{ maxWidth: 650 }}>
-          <h2
-            style={{
-              fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-              fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-              fontWeight: 800,
-              color: "#FFFFFF",
-              marginBottom: 16,
-            }}
-          >
-            Ready to Join the Round Table?
-          </h2>
-          <p
-            style={{
-              color: "rgba(255,255,255,0.8)",
-              lineHeight: 1.7,
-              marginBottom: 12,
-            }}
-          >
-            Apply for membership and help shape the global standard for responsible wheat production.
-          </p>
-          <p
-            style={{
-              color: "rgba(255,255,255,0.7)",
-              fontSize: "0.9rem",
-              marginBottom: 32,
-            }}
-          >
-            Email us at{" "}
-            <a
-              href="mailto:info@rtrw.in"
-              style={{ color: "var(--gold-300)", textDecoration: "none", fontWeight: 600 }}
-            >
-              info@rtrw.in
-            </a>{" "}
-            or visit{" "}
-            <a
-              href="https://www.rtrw.in/membership"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "var(--gold-300)", textDecoration: "none", fontWeight: 600 }}
-            >
-              www.rtrw.in/membership
-            </a>
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 14 }}>
-            <Link href="/contact" className="btn btn-gold">
-              Apply for Membership
-            </Link>
-            <Link
-              href="/about"
-              className="btn"
-              style={{
-                background: "rgba(255,255,255,0.1)",
-                color: "#FFFFFF",
-                border: "1px solid rgba(255,255,255,0.25)",
-              }}
-            >
-              Learn About Governance
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

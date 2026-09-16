@@ -1,659 +1,271 @@
 import Link from "next/link";
+import { ArrowRight, Leaf, ShieldCheck, Users, Wheat, Briefcase } from "lucide-react";
+import { IMAGES, LOGOS } from "@/lib/assets";
 
-const stats = [
-  { value: "220M+", label: "Hectares Grown Globally", icon: "🌾" },
-  { value: "783M", label: "People Food Insecure", icon: "🍽️" },
-  { value: "30%", label: "Yield Lost to Pests", icon: "🐛" },
-  { value: "1 in 3", label: "Soils Degraded", icon: "🌍" },
-];
-
-const imperatives = [
-  {
-    title: "Soil Degradation",
-    desc: "Intensive wheat farming accelerates topsoil loss, compaction, and organic matter decline — threatening long-term food security.",
-    icon: "🏜️",
-    color: "#8B4513",
-  },
-  {
-    title: "Water Crisis",
-    desc: "Wheat production drives groundwater over-extraction across the Indo-Gangetic Plain, MENA, and Central Asia.",
-    icon: "💧",
-    color: "#1565C0",
-  },
-  {
-    title: "Climate Risk",
-    desc: "Rising temperatures reduce wheat yields by up to 6% per decade. 70% of growing areas face significant risk by 2050.",
-    icon: "🌡️",
-    color: "#E65100",
-  },
-  {
-    title: "Agrochemical Overuse",
-    desc: "Excessive pesticide and fertiliser use pollutes water, harms biodiversity, and compromises food safety.",
-    icon: "⚗️",
-    color: "#6A1B9A",
-  },
-  {
-    title: "Farmer Inequality",
-    desc: "Smallholder farmers — growing the majority of wheat — receive no market recognition for sustainable practices.",
-    icon: "👨‍🌾",
-    color: "#2E7D32",
-  },
-  {
-    title: "Supply Chain Opacity",
-    desc: "Wheat supply chains are largely untraced. Greenwashing is rife. RTRWF's WheatTrace makes every claim verifiable.",
-    icon: "🔍",
-    color: "#C8956C",
-  },
-];
-
-const sdgs = [
-  { num: 2, title: "Zero Hunger", color: "#DDA63A" },
-  { num: 3, title: "Good Health", color: "#4C9F38" },
-  { num: 5, title: "Gender Equality", color: "#FF3A21" },
-  { num: 6, title: "Clean Water", color: "#26BDE2" },
-  { num: 8, title: "Decent Work", color: "#A21942" },
-  { num: 12, title: "Responsible Consumption", color: "#BF8B2E" },
-  { num: 13, title: "Climate Action", color: "#3F7E44" },
-  { num: 15, title: "Life on Land", color: "#56C02B" },
-  { num: 17, title: "Partnerships", color: "#19486A" },
-];
-
-const pillars = [
-  {
-    num: "01",
-    title: "Environmental Management",
-    items: [
-      "Soil health & erosion prevention",
-      "Water source protection",
-      "Integrated Pest Management",
-      "Biodiversity conservation (min 5% farm area)",
-      "GHG emission calculation",
-    ],
-    gradient: "linear-gradient(135deg, #1B5E20, #2E7D32)",
-  },
-  {
-    num: "02",
-    title: "Social Responsibility",
-    items: [
-      "Worker rights & fair wages",
-      "Child labour prohibition (ILO 138 & 182)",
-      "Gender equality",
-      "Freedom of association",
-      "Migrant worker protection",
-    ],
-    gradient: "linear-gradient(135deg, #C8956C, #D4A574)",
-  },
-  {
-    num: "03",
-    title: "Management & Ethics",
-    items: [
-      "Farm Management System",
-      "Full input-output traceability",
-      "Anti-corruption & legal compliance",
-      "Continuous improvement",
-      "Stakeholder engagement",
-    ],
-    gradient: "linear-gradient(135deg, #2E7D32, #43A047)",
-  },
-  {
-    num: "04",
-    title: "Quality & Food Safety",
-    items: [
-      "Grain quality assessment",
-      "Mycotoxin prevention",
-      "Pesticide residue compliance",
-      "Food safety incident response",
-      "Post-harvest labelling",
-    ],
-    gradient: "linear-gradient(135deg, #B8844A, #C8956C)",
-  },
-];
+const Pillar = ({
+  icon: Icon,
+  title,
+  body,
+  testid,
+}: {
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  title: string;
+  body: string;
+  testid: string;
+}) => (
+  <div
+    data-testid={testid}
+    className="group bg-white p-8 border border-brand-rule hover:-translate-y-1 hover:shadow-lg transition-all"
+  >
+    <div className="w-12 h-12 flex items-center justify-center bg-brand-softGreen text-brand-green mb-5 group-hover:bg-brand-green group-hover:text-brand-cream transition-colors">
+      <Icon size={22} />
+    </div>
+    <h3 className="font-heading text-2xl text-brand-greenInk mb-2">{title}</h3>
+    <p className="text-sm text-brand-muted leading-relaxed">{body}</p>
+  </div>
+);
 
 export default function Home() {
   return (
-    <>
-      {/* ===== HERO ===== */}
+    <div data-testid="home-page">
+      {/* HERO */}
       <section
-        id="hero"
-        className="hero-gradient"
-        style={{
-          minHeight: "100vh",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          position: "relative",
-          overflow: "hidden",
-          paddingTop: 80,
-        }}
+        data-testid="hero-section"
+        className="relative min-h-[92vh] flex items-center -mt-20"
       >
-        {/* Floating decorative circles */}
-        <div
-          className="blob"
-          style={{
-            width: 400,
-            height: 400,
-            background: "rgba(212, 165, 116, 0.2)",
-            top: "-100px",
-            right: "-100px",
-          }}
-        />
-        <div
-          className="blob"
-          style={{
-            width: 300,
-            height: 300,
-            background: "rgba(255, 255, 255, 0.08)",
-            bottom: "10%",
-            left: "-80px",
-          }}
-        />
-        <div
-          className="blob"
-          style={{
-            width: 200,
-            height: 200,
-            background: "rgba(212, 165, 116, 0.15)",
-            top: "40%",
-            right: "15%",
-          }}
-        />
-
-        <div
-          style={{
-            maxWidth: 900,
-            margin: "0 auto",
-            padding: "0 24px",
-            textAlign: "center",
-            position: "relative",
-            zIndex: 1,
-          }}
-        >
-          {/* Badges */}
-          <div
-            className="animate-fade-in"
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: 10,
-              marginBottom: 32,
-            }}
-          >
-            <span
-              style={{
-                padding: "6px 16px",
-                borderRadius: "var(--radius-full)",
-                fontSize: "0.78rem",
-                fontWeight: 600,
-                background: "rgba(255,255,255,0.15)",
-                color: "rgba(255,255,255,0.9)",
-                border: "1px solid rgba(255,255,255,0.2)",
-                backdropFilter: "blur(8px)",
-              }}
-            >
-              🏛️ ISEAL Aligned
-            </span>
-            <span
-              style={{
-                padding: "6px 16px",
-                borderRadius: "var(--radius-full)",
-                fontSize: "0.78rem",
-                fontWeight: 600,
-                background: "rgba(255,255,255,0.15)",
-                color: "rgba(255,255,255,0.9)",
-                border: "1px solid rgba(255,255,255,0.2)",
-                backdropFilter: "blur(8px)",
-              }}
-            >
-              ✅ Third-Party Certified
-            </span>
-            <span
-              style={{
-                padding: "6px 16px",
-                borderRadius: "var(--radius-full)",
-                fontSize: "0.78rem",
-                fontWeight: 600,
-                background: "rgba(255,255,255,0.15)",
-                color: "rgba(255,255,255,0.9)",
-                border: "1px solid rgba(255,255,255,0.2)",
-                backdropFilter: "blur(8px)",
-              }}
-            >
-              🎯 9 UN SDGs
-            </span>
-          </div>
-
-          <h1
-            className="animate-fade-in-up"
-            style={{
-              fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-              fontSize: "clamp(2.2rem, 5.5vw, 4.2rem)",
-              fontWeight: 800,
-              color: "#FFFFFF",
-              lineHeight: 1.1,
-              marginBottom: 24,
-              letterSpacing: "-0.03em",
-            }}
-          >
-            The Global Standard for{" "}
-            <span
-              style={{
-                background: "linear-gradient(135deg, #D4A574, #F5E6C8)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              Responsible Wheat
-            </span>{" "}
-            Production
-          </h1>
-
-          <p
-            className="animate-fade-in-up delay-200"
-            style={{
-              fontSize: "clamp(1rem, 2vw, 1.2rem)",
-              color: "rgba(255,255,255,0.85)",
-              maxWidth: 700,
-              margin: "0 auto 40px",
-              lineHeight: 1.7,
-            }}
-          >
-            RTRWF sets science-based sustainability standards verified by ISO/IEC 17065
-            accredited Certification Bodies — transforming the wheat sector for people,
-            communities, and the planet.
-          </p>
-
-          <div
-            className="animate-fade-in-up delay-300"
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: 14,
-            }}
-          >
-            <Link href="/standards" className="btn btn-gold">
-              Explore Standards
-            </Link>
-            <Link href="/about" className="btn" style={{
-              background: "rgba(255,255,255,0.15)",
-              color: "#FFFFFF",
-              border: "1px solid rgba(255,255,255,0.3)",
-              backdropFilter: "blur(8px)",
-            }}>
-              About RTRWF
-            </Link>
-          </div>
+        <div className="absolute inset-0">
+          <img
+            src={IMAGES.heroWheat}
+            alt="Wheat field at golden hour"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-greenInk/70 via-brand-greenInk/40 to-brand-greenInk/80" />
         </div>
-      </section>
-
-      {/* ===== STATS BAR ===== */}
-      <section
-        id="stats-bar"
-        style={{
-          background: "var(--surface-elevated)",
-          borderBottom: "1px solid var(--border-light)",
-          padding: "0 24px",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: 1200,
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: 0,
-          }}
-        >
-          {stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              className={`animate-fade-in-up delay-${(i + 1) * 100}`}
-              style={{
-                padding: "40px 24px",
-                textAlign: "center",
-                borderRight: i < stats.length - 1 ? "1px solid var(--border-light)" : "none",
-              }}
-            >
-              <div style={{ fontSize: "1.5rem", marginBottom: 8 }}>{stat.icon}</div>
-              <div className="stat-number text-gradient">{stat.value}</div>
-              <div
-                style={{
-                  fontSize: "0.85rem",
-                  color: "var(--text-muted)",
-                  fontWeight: 500,
-                  marginTop: 6,
-                }}
-              >
-                {stat.label}
-              </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 pt-32 pb-20 w-full">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3 mb-6 animate-fade-up">
+              <span className="h-px w-10 bg-brand-gold" />
+              <span className="text-xs uppercase tracking-[0.3em] text-brand-gold">
+                Cultivating Responsibility
+              </span>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ===== WHY WHEAT ===== */}
-      <section id="why-wheat" className="section section-alt">
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: 64 }}>
-            <span className="badge badge-gold">The Challenge</span>
-            <h2
-              style={{
-                fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
-                fontWeight: 800,
-                marginTop: 16,
-                marginBottom: 16,
-              }}
+            <h1
+              className="font-heading text-5xl md:text-7xl lg:text-8xl text-brand-cream leading-[1.02] tracking-tight animate-fade-up"
+              style={{ animationDelay: ".15s" }}
             >
-              Why Wheat Needs a{" "}
-              <span className="text-gradient">Sustainability Standard</span>
-            </h2>
-            <div className="divider divider-center" />
+              A standard for the{" "}
+              <em className="text-brand-gold not-italic font-normal italic">responsible</em>{" "}
+              wheat industry.
+            </h1>
             <p
-              style={{
-                fontSize: "1.05rem",
-                color: "var(--text-secondary)",
-                maxWidth: 680,
-                margin: "16px auto 0",
-                lineHeight: 1.7,
-              }}
+              className="mt-8 text-lg md:text-xl text-brand-cream/85 max-w-2xl leading-relaxed animate-fade-up"
+              style={{ animationDelay: ".3s" }}
             >
-              Wheat is the world&apos;s most widely grown cereal crop — yet until RTRWF, no
-              dedicated, multi-stakeholder, independently verified global sustainability standard
-              existed.
+              RTRW Foundation convenes farmers, millers, traders, industry leaders and civil society to advance globally credible standards that make wheat production sustainable, transparent and equitable.
             </p>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: 24,
-            }}
-          >
-            {imperatives.map((item, i) => (
-              <div
-                key={item.title}
-                className={`card animate-fade-in-up delay-${(i + 1) * 100}`}
-                style={{ display: "flex", gap: 16, alignItems: "flex-start" }}
+            <div
+              className="mt-10 flex flex-col sm:flex-row gap-4 animate-fade-up"
+              style={{ animationDelay: ".45s" }}
+            >
+              <Link
+                href="/about"
+                data-testid="hero-cta-learn-more"
+                className="inline-flex items-center gap-2 bg-brand-gold text-brand-greenInk px-8 py-4 font-medium hover:bg-brand-cream transition-colors"
               >
-                <div
-                  style={{
-                    width: 48,
-                    height: 48,
-                    borderRadius: 12,
-                    background: `${item.color}15`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "1.4rem",
-                    flexShrink: 0,
-                  }}
-                >
-                  {item.icon}
-                </div>
-                <div>
-                  <h3
-                    style={{
-                      fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                      fontSize: "1.1rem",
-                      fontWeight: 700,
-                      marginBottom: 8,
-                    }}
-                  >
-                    {item.title}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: "0.9rem",
-                      color: "var(--text-secondary)",
-                      lineHeight: 1.6,
-                      margin: 0,
-                    }}
-                  >
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
+                Discover Our Mission <ArrowRight size={18} />
+              </Link>
+              <Link
+                href="/membership"
+                data-testid="hero-cta-join"
+                className="inline-flex items-center gap-2 border border-brand-cream/40 text-brand-cream px-8 py-4 font-medium hover:bg-brand-cream hover:text-brand-greenInk transition-colors"
+              >
+                Become a Member
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ===== FOUR PILLARS ===== */}
-      <section id="four-pillars" className="section">
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: 64 }}>
-            <span className="badge badge-green">Production Standard</span>
-            <h2
-              style={{
-                fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
-                fontWeight: 800,
-                marginTop: 16,
-                marginBottom: 16,
-              }}
-            >
-              Four Pillars of{" "}
-              <span className="text-gradient">Responsible Wheat</span>
+      {/* INTRO / MISSION OVERVIEW */}
+      <section data-testid="mission-section" className="py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="h-px w-10 bg-brand-green" />
+              <span className="text-xs uppercase tracking-[0.3em] text-brand-green font-semibold">
+                Who We Are
+              </span>
+            </div>
+            <h2 className="font-heading text-4xl md:text-6xl text-brand-greenInk leading-[1.05] tracking-tight mb-6">
+              Stewards of a sustainable wheat economy.
             </h2>
-            <div className="divider divider-center" />
-            <p
-              style={{
-                fontSize: "1.05rem",
-                color: "var(--text-secondary)",
-                maxWidth: 680,
-                margin: "16px auto 0",
-                lineHeight: 1.7,
-              }}
-            >
-              14 Principles, 116 Criteria — covering the complete wheat production cycle, verified
-              exclusively by ISO/IEC 17065 accredited Certification Bodies.
+            <p className="text-lg text-brand-muted leading-relaxed mb-5">
+              Wheat feeds over a third of humanity. Yet its production sits at the intersection of climate pressure, water scarcity, soil degradation and rural livelihoods. The Round Table On Responsible Wheat (RTRW) Foundation is a multi-stakeholder, not-for-profit organisation that exists to change that trajectory.
             </p>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: 24,
-            }}
-          >
-            {pillars.map((pillar, i) => (
-              <div
-                key={pillar.num}
-                className={`card animate-fade-in-up delay-${(i + 1) * 100}`}
-                style={{ position: "relative", overflow: "hidden" }}
-              >
-                {/* Top gradient bar */}
-                <div
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: 4,
-                    background: pillar.gradient,
-                  }}
-                />
-                <div
-                  style={{
-                    fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                    fontSize: "2.5rem",
-                    fontWeight: 800,
-                    opacity: 0.08,
-                    marginBottom: -16,
-                    lineHeight: 1,
-                  }}
-                >
-                  {pillar.num}
-                </div>
-                <h3
-                  style={{
-                    fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                    fontSize: "1.15rem",
-                    fontWeight: 700,
-                    marginBottom: 16,
-                  }}
-                >
-                  {pillar.title}
-                </h3>
-                <ul
-                  style={{
-                    listStyle: "none",
-                    padding: 0,
-                    margin: 0,
-                  }}
-                >
-                  {pillar.items.map((item) => (
-                    <li
-                      key={item}
-                      style={{
-                        padding: "8px 0",
-                        fontSize: "0.875rem",
-                        color: "var(--text-secondary)",
-                        borderBottom: "1px solid var(--border-light)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 8,
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: 6,
-                          height: 6,
-                          borderRadius: "50%",
-                          background: pillar.gradient,
-                          flexShrink: 0,
-                        }}
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== SDG ALIGNMENT ===== */}
-      <section id="sdg-alignment" className="section section-dark">
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: 64 }}>
-            <span className="badge" style={{
-              background: "rgba(255,255,255,0.1)",
-              color: "rgba(255,255,255,0.9)",
-              border: "1px solid rgba(255,255,255,0.2)",
-            }}>
-              2030 Agenda
-            </span>
-            <h2
-              style={{
-                fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
-                fontWeight: 800,
-                color: "#FFFFFF",
-                marginTop: 16,
-                marginBottom: 16,
-              }}
+            <p className="text-base text-brand-muted leading-relaxed">
+              We build the standards, certification systems, accreditation frameworks and training infrastructure that allow the global wheat value chain — from smallholder farms to industrial mills — to operate with environmental integrity, social fairness and economic resilience.
+            </p>
+            <Link
+              href="/about"
+              data-testid="mission-learn-more"
+              className="inline-flex items-center gap-2 mt-8 text-brand-green font-medium border-b border-brand-green pb-1 hover:gap-3 transition-all"
             >
-              Contributing to{" "}
-              <span style={{ color: "var(--gold-300)" }}>9 UN SDGs</span>
-            </h2>
-            <div className="divider divider-center" />
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
-              gap: 16,
-            }}
-          >
-            {sdgs.map((sdg, i) => (
-              <div
-                key={sdg.num}
-                className={`animate-fade-in-up delay-${(i + 1) * 100}`}
-                style={{
-                  background: "rgba(255,255,255,0.06)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  borderRadius: "var(--radius-lg)",
-                  padding: "24px 16px",
-                  textAlign: "center",
-                  transition: "all 0.3s ease",
-                  cursor: "default",
-                }}
-              >
-                <div
-                  style={{
-                    width: 48,
-                    height: 48,
-                    borderRadius: 12,
-                    background: sdg.color,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    margin: "0 auto 12px",
-                    fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                    fontWeight: 800,
-                    fontSize: "1.2rem",
-                    color: "#FFFFFF",
-                  }}
-                >
-                  {sdg.num}
-                </div>
-                <div
-                  style={{
-                    fontSize: "0.8rem",
-                    color: "rgba(255,255,255,0.85)",
-                    fontWeight: 500,
-                  }}
-                >
-                  {sdg.title}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== CTA ===== */}
-      <section id="cta" className="section" style={{ textAlign: "center" }}>
-        <div className="container" style={{ maxWidth: 700 }}>
-          <h2
-            style={{
-              fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-              fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
-              fontWeight: 800,
-              marginBottom: 16,
-            }}
-          >
-            <span className="text-gradient">Responsible Wheat.</span> Now. For Everyone.
-          </h2>
-          <p
-            style={{
-              fontSize: "1.05rem",
-              color: "var(--text-secondary)",
-              lineHeight: 1.7,
-              marginBottom: 32,
-            }}
-          >
-            Join the movement transforming the global wheat sector. Whether you&apos;re a farmer,
-            trader, processor, or sustainability advocate — there&apos;s a seat at the Round Table
-            for you.
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 14 }}>
-            <Link href="/membership" className="btn btn-primary">
-              Join RTRWF
+              Read our full story <ArrowRight size={16} />
             </Link>
-            <Link href="/contact" className="btn btn-secondary">
+          </div>
+          <div className="lg:col-span-5 relative">
+            <img
+              src={IMAGES.field}
+              alt="Green wheat field at sunrise"
+              className="w-full h-[560px] object-cover"
+            />
+            <div className="absolute -bottom-8 -left-8 bg-brand-cream border border-brand-rule p-6 max-w-[280px] hidden md:block">
+              <Wheat className="text-brand-gold mb-2" size={28} />
+              <p className="font-heading text-xl text-brand-greenInk leading-tight italic">
+                &ldquo;Responsible wheat is not a label — it is a commitment.&rdquo;
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PILLARS */}
+      <section data-testid="pillars-section" className="py-24 bg-brand-softGreen">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-6">
+            <div>
+              <span className="text-xs uppercase tracking-[0.3em] text-brand-green font-semibold">
+                Our Standard
+              </span>
+              <h2 className="font-heading text-4xl md:text-5xl text-brand-greenInk mt-3 leading-tight">
+                Four pillars of responsible wheat.
+              </h2>
+            </div>
+            <p className="text-base text-brand-muted max-w-md">
+              The RTRW Sustainable Wheat Production Standard is built on four interlocking pillars — together defining what it means to grow wheat responsibly.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Pillar
+              testid="pillar-environment"
+              icon={Leaf}
+              title="Environment"
+              body="Soil health, biodiversity, water stewardship, responsible agrochemical use and climate-smart practices across the wheat growing cycle."
+            />
+            <Pillar
+              testid="pillar-social"
+              icon={Users}
+              title="Social"
+              body="Human rights, fair labour, gender equity, community well-being and the dignified inclusion of smallholders and rural workers."
+            />
+            <Pillar
+              testid="pillar-management-ethics"
+              icon={Briefcase}
+              title="Management & Ethics"
+              body="Sound farm management systems, legal compliance, transparency, integrity and ethical business conduct across the value chain."
+            />
+            <Pillar
+              testid="pillar-quality"
+              icon={ShieldCheck}
+              title="Quality"
+              body="Food safety, hygienic handling, residue management, traceability and the consistent delivery of wholesome, high-quality wheat."
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* STANDARD FOCUS — Sustainability & ESG */}
+      <section
+        data-testid="focus-section"
+        className="bg-brand-greenInk text-brand-cream py-24 relative overflow-hidden grain"
+      >
+        <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
+          <div className="max-w-3xl mb-16">
+            <span className="text-xs uppercase tracking-[0.3em] text-brand-gold">
+              What the RTRW Standard Focuses On
+            </span>
+            <h2 className="font-heading text-4xl md:text-6xl mt-3 leading-tight">
+              Sustainability, ESG and responsible production — embedded in every grain.
+            </h2>
+            <p className="text-brand-cream/75 mt-6 text-base md:text-lg leading-relaxed">
+              The RTRW Standard is purpose-built to align wheat production with the world&apos;s most pressing sustainability and ESG priorities — giving producers, buyers and investors a credible framework to act on climate, nature, people and governance.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div data-testid="focus-sustainability" className="border-t border-brand-gold/40 pt-6">
+              <div className="text-xs uppercase tracking-[0.25em] text-brand-gold">01</div>
+              <h4 className="font-heading text-2xl md:text-3xl mt-3 leading-tight">
+                Sustainability at the Farm
+              </h4>
+              <p className="text-brand-cream/70 text-sm mt-3 leading-relaxed">
+                Soil regeneration, water stewardship, biodiversity, integrated pest management and climate-smart wheat practices.
+              </p>
+            </div>
+            <div data-testid="focus-esg" className="border-t border-brand-gold/40 pt-6">
+              <div className="text-xs uppercase tracking-[0.25em] text-brand-gold">02</div>
+              <h4 className="font-heading text-2xl md:text-3xl mt-3 leading-tight">
+                ESG Alignment
+              </h4>
+              <p className="text-brand-cream/70 text-sm mt-3 leading-relaxed">
+                Auditable Environmental, Social and Governance criteria designed for corporate disclosure, investor diligence and supply-chain reporting.
+              </p>
+            </div>
+            <div data-testid="focus-sdg" className="border-t border-brand-gold/40 pt-6">
+              <div className="text-xs uppercase tracking-[0.25em] text-brand-gold">03</div>
+              <h4 className="font-heading text-2xl md:text-3xl mt-3 leading-tight">
+                SDG Contribution
+              </h4>
+              <p className="text-brand-cream/70 text-sm mt-3 leading-relaxed">
+                Direct contribution to UN SDGs — Zero Hunger, Decent Work, Responsible Consumption, Climate Action and Life on Land.
+              </p>
+            </div>
+            <div data-testid="focus-traceability" className="border-t border-brand-gold/40 pt-6">
+              <div className="text-xs uppercase tracking-[0.25em] text-brand-gold">04</div>
+              <h4 className="font-heading text-2xl md:text-3xl mt-3 leading-tight">
+                Traceability & Trust
+              </h4>
+              <p className="text-brand-cream/70 text-sm mt-3 leading-relaxed">
+                Chain-of-Custody from farm to fork — independent third-party verification through accredited Certification Bodies.
+              </p>
+            </div>
+          </div>
+          <div className="mt-14 inline-flex items-center gap-3 border border-brand-gold/40 px-5 py-3">
+            <span className="text-brand-gold text-xs uppercase tracking-[0.25em]">Built For</span>
+            <span className="text-brand-cream/80 text-sm">
+              Producers · Mills · Brands · Investors · Regulators
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section data-testid="cta-section" className="py-24 md:py-32 bg-brand-cream">
+        <div className="max-w-5xl mx-auto px-6 md:px-10 text-center">
+          <img src={LOGOS.green} alt="RTRW" className="h-20 w-20 mx-auto mb-6" />
+          <h2 className="font-heading text-4xl md:text-6xl text-brand-greenInk leading-tight mb-6">
+            Join the round table.
+          </h2>
+          <p className="text-lg text-brand-muted max-w-2xl mx-auto mb-10">
+            Whether you grow it, mill it, trade it, finance it, or eat it — your seat is at this table. Become part of the most influential coalition driving responsibility into the wheat industry.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/membership"
+              data-testid="cta-membership"
+              className="inline-flex items-center justify-center gap-2 bg-brand-green text-brand-cream px-8 py-4 font-medium hover:bg-brand-greenDark transition-colors"
+            >
+              Apply for Membership <ArrowRight size={18} />
+            </Link>
+            <Link
+              href="/contact"
+              data-testid="cta-contact"
+              className="inline-flex items-center justify-center gap-2 border border-brand-green text-brand-green px-8 py-4 font-medium hover:bg-brand-green hover:text-brand-cream transition-colors"
+            >
               Get in Touch
             </Link>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -1,39 +1,32 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/navbaar";
+import Navbar from "@/components/Navbar";
 import Footer from "@/components/footer";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  display: "swap",
-});
+import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-  title: "RTRWF — Round Table on Responsible Wheat Foundation",
+  title: "RTRW Foundation — Cultivating Responsibility",
   description:
-    "The global standard for responsible wheat production. ISEAL-aligned, third-party certified, SDG-linked sustainability standards transforming the wheat sector worldwide.",
+    "A standard for the responsible wheat industry. RTRW Foundation convenes farmers, millers, traders, industry leaders and civil society to advance globally credible standards.",
   keywords: [
-    "RTRWF",
+    "RTRW",
+    "RTRW Foundation",
     "responsible wheat",
     "sustainability",
     "wheat certification",
-    "ISEAL",
-    "SDG",
-    "food security",
     "agriculture",
+    "food security",
   ],
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/apple-icon.png",
+  },
   openGraph: {
-    title: "RTRWF — Round Table on Responsible Wheat Foundation",
-    description:
-      "The global standard for responsible wheat production. ISEAL-aligned, third-party certified.",
+    title: "RTRW Foundation — Cultivating Responsibility",
+    description: "A standard for the responsible wheat industry.",
     type: "website",
     locale: "en_US",
   },
@@ -45,14 +38,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${outfit.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="en">
+      <head>
+        <link rel="icon" href="/icon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-icon.png" />
+      </head>
+      <body className="min-h-screen flex flex-col antialiased">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="pt-20 flex-1">{children}</main>
         <Footer />
+        <Toaster position="top-right" richColors />
       </body>
     </html>
   );

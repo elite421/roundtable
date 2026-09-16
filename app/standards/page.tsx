@@ -1,482 +1,357 @@
-import type { Metadata } from "next";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Standards & Certification — RTRWF",
-  description:
-    "Explore the RTRWF Production Standard — 14 Principles, 116 Criteria across 4 pillars. ISEAL-aligned, ISO/IEC 17065 verified.",
-};
+import Link from "next/link";
+import {
+  Sprout,
+  Droplets,
+  Users,
+  Leaf,
+  Award,
+  CheckCircle2,
+  Wheat,
+  Link2,
+  Network,
+} from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { IMAGES } from "@/lib/assets";
 
-const pillars = [
+const principles = [
   {
-    num: "01",
-    title: "Environmental Management",
-    icon: "🌱",
-    items: [
-      "Soil health, organic matter, and erosion prevention",
-      "Water source protection and buffer zones",
-      "Integrated Pest Management (IPM)",
-      "Biodiversity habitat conservation (minimum 5% farm area)",
-      "GHG emission calculation and climate adaptation",
-    ],
+    Icon: Leaf,
+    title: "Environmental Integrity",
+    body: "Soil health, biodiversity, integrated pest management and emissions reduction across the wheat growing cycle.",
   },
   {
-    num: "02",
+    Icon: Droplets,
+    title: "Responsible Water Use",
+    body: "Efficient irrigation, watershed stewardship and protection of freshwater resources.",
+  },
+  {
+    Icon: Users,
     title: "Social Responsibility",
-    icon: "🤝",
-    items: [
-      "Worker rights, fair wages, and safe working conditions",
-      "Child labour prohibition — ILO Conventions 138 & 182",
-      "Gender equality and non-discrimination",
-      "Freedom of association and grievance mechanisms",
-      "Seasonal and migrant worker protection",
-    ],
+    body: "Human rights, fair labour, gender equity and community engagement at all tiers of production.",
   },
   {
-    num: "03",
-    title: "Management & Ethics",
-    icon: "📋",
-    items: [
-      "Farm Management System documentation",
-      "Full input-output traceability records",
-      "Anti-corruption, legal compliance, land rights",
-      "Continuous improvement planning and monitoring",
-      "Transparent stakeholder engagement",
-    ],
-  },
-  {
-    num: "04",
-    title: "Quality & Food Safety",
-    icon: "🔬",
-    items: [
-      "Grain quality assessment at harvest (moisture, test weight)",
-      "Mycotoxin prevention and monitoring plan",
-      "Pesticide residue compliance with market MRLs",
-      "Food safety incident response procedure",
-      "Post-harvest separation, drying, and labelling",
-    ],
+    Icon: Sprout,
+    title: "Continuous Improvement",
+    body: "Data-driven monitoring, evaluation and learning to push performance year-over-year.",
   },
 ];
 
-const requirementLevels = [
+const certTypes = [
   {
-    code: "CRIT",
-    label: "CRITICAL",
-    definition:
-      "Non-negotiable requirement. Fundamental to scheme integrity, human rights, or food safety. Any non-conformance triggers immediate certificate suspension.",
-    threshold: "Zero tolerance — 100%",
-    color: "#C62828",
-    bg: "#FFEBEE",
+    Icon: Wheat,
+    title: "Producer Certification",
+    tagline: "Farm-Level Assurance",
+    body: "For individual farms and producer groups meeting the RTRW Standard at field level — verifying responsible practices from soil to harvest.",
+    points: [
+      "On-farm audit by accredited CB",
+      "5-year certificate cycle",
+      "Annual surveillance",
+    ],
+    tone: "green" as const,
   },
   {
-    code: "MAJ",
-    label: "MAJOR",
-    definition:
-      "Material requirement whose absence significantly undermines conformance. Corrective Action Plan required within 3 months, verified before certificate issued.",
-    threshold: "100% at certification",
-    color: "#E65100",
-    bg: "#FFF3E0",
+    Icon: Network,
+    title: "Group Certification",
+    tagline: "Built for Smallholders",
+    body: "Enables smallholder farmers to certify collectively through cooperatives and producer organisations — substantially lowering the cost and complexity of compliance.",
+    points: [
+      "Internal Management System (ICS)",
+      "Shared audit framework",
+      "Inclusive of rural communities",
+    ],
+    tone: "gold" as const,
   },
   {
-    code: "MIN",
-    label: "MINOR",
-    definition:
-      "Best-practice element supporting continuous improvement. Recorded in audit report; resolution expected at next surveillance audit.",
-    threshold: "Min 80% first cert; 90% renewal",
-    color: "#2E7D32",
-    bg: "#E8F5E9",
-  },
-  {
-    code: "REC",
-    label: "RECOMMENDATION",
-    definition:
-      "Guidance beyond normative requirement. Not assessed at audit. Represents RTRWF best-practice guidance for advanced operators.",
-    threshold: "Not assessed",
-    color: "#1565C0",
-    bg: "#E3F2FD",
-  },
-];
-
-const standardsSuite = [
-  {
-    tier: "CORE",
-    document: "RTRW Production Standard",
-    reference: "RTRWF/STD/PS/001/v1.0",
-    scope: "Farm-level Principles & Criteria for responsible wheat production",
-  },
-  {
-    tier: "CORE",
-    document: "Chain of Custody Standard",
-    reference: "RTRWF/STD/COC/001/v1.0",
-    scope: "Requirements for segregating and claiming RTRW-certified wheat through supply chains",
-  },
-  {
-    tier: "CORE",
-    document: "CB Accreditation Requirements",
-    reference: "RTRWF/ACC/CB/001/v1.0",
-    scope: "Requirements for Certification Bodies seeking RTRWF accreditation — ISO/IEC 17065 based",
-  },
-  {
-    tier: "OPER",
-    document: "Trademark & Claims Policy",
-    reference: "RTRWF/POL/TMP/001/v1.0",
-    scope: "Approved claim language, trademark licence, and on-pack requirements",
-  },
-  {
-    tier: "OPER",
-    document: "Complaints & Appeals Policy",
-    reference: "RTRWF/POL/CAP/001/v1.0",
-    scope: "Process for handling complaints against operators, CBs, or RTRWF decisions",
-  },
-  {
-    tier: "OPER",
-    document: "Audit Protocols (PS + CoC)",
-    reference: "RTRWF/AUD/PS/001 & COC/001",
-    scope: "Standardised audit checklists and evidence requirements for CB auditors",
-  },
-  {
-    tier: "ADD-ON",
-    document: "Carbon Module (forthcoming)",
-    reference: "RTRWF/ADD/CARBON/001",
-    scope: "Voluntary GHG quantification and carbon claim add-on for certified producers",
-  },
-  {
-    tier: "ADD-ON",
-    document: "Regenerative Module (forthcoming)",
-    reference: "RTRWF/ADD/REGEN/001",
-    scope: "Advanced soil health, agroecology, and regenerative agriculture criteria",
+    Icon: Link2,
+    title: "Chain of Custody (CoC)",
+    tagline: "Traceability from Farm to Fork",
+    body: "Tracks certified wheat through milling, storage, processing and trade — preserving the integrity and market value of every certified grain.",
+    points: [
+      "Mass balance & segregation models",
+      "Full traceability documentation",
+      "Credible sustainability claims",
+    ],
+    tone: "ink" as const,
   },
 ];
 
-function TierBadge({ tier }: { tier: string }) {
-  const colors: Record<string, { bg: string; text: string }> = {
-    CORE: { bg: "var(--green-50)", text: "var(--green-600)" },
-    OPER: { bg: "var(--gold-50)", text: "var(--gold-600)" },
-    "ADD-ON": { bg: "#E3F2FD", text: "#1565C0" },
-  };
-  const c = colors[tier] || colors.CORE;
+const accreditationSteps = [
+  {
+    n: "01",
+    t: "Eligibility Review",
+    d: "CB submits application demonstrating ISO/IEC 17065 accreditation and sectoral competence.",
+  },
+  {
+    n: "02",
+    t: "Documentation Audit",
+    d: "RTRW Accreditation Body assesses quality manuals, auditor qualifications and impartiality safeguards.",
+  },
+  {
+    n: "03",
+    t: "Witness Audit",
+    d: "RTRW assessors observe live certification audits to verify field competence.",
+  },
+  {
+    n: "04",
+    t: "Decision & Licensing",
+    d: "Successful CBs are formally licensed to certify against the RTRW Standard.",
+  },
+  {
+    n: "05",
+    t: "Surveillance",
+    d: "Annual surveillance, performance review and re-accreditation every 4 years.",
+  },
+];
+
+const Pill = ({ children }: { children: React.ReactNode }) => (
+  <span className="inline-block px-3 py-1 text-xs uppercase tracking-[0.2em] bg-brand-softGold text-brand-gold mr-2 mb-2">
+    {children}
+  </span>
+);
+
+export default function Standards() {
   return (
-    <span
-      style={{
-        padding: "3px 10px",
-        borderRadius: "var(--radius-full)",
-        fontSize: "0.7rem",
-        fontWeight: 700,
-        background: c.bg,
-        color: c.text,
-        letterSpacing: "0.04em",
-      }}
-    >
-      {tier}
-    </span>
-  );
-}
-
-export default function StandardsPage() {
-  return (
-    <>
-      {/* Hero */}
-      <section
-        id="standards-hero"
-        style={{
-          background:
-            "linear-gradient(135deg, var(--green-800) 0%, var(--green-600) 60%, var(--gold-400) 100%)",
-          paddingTop: 120,
-          paddingBottom: 80,
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        <div
-          className="blob"
-          style={{
-            width: 300,
-            height: 300,
-            background: "rgba(212,165,116,0.12)",
-            bottom: -80,
-            left: -80,
-          }}
-        />
-        <div className="container" style={{ padding: "0 24px", position: "relative", zIndex: 1 }}>
-          <span className="badge" style={{
-            background: "rgba(255,255,255,0.12)",
-            color: "rgba(255,255,255,0.9)",
-            border: "1px solid rgba(255,255,255,0.2)",
-          }}>
-            ISEAL Aligned Framework
+    <div data-testid="standards-page">
+      {/* HEADER */}
+      <section className="relative py-32 overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={IMAGES.certification}
+            alt="Wheat grains"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-brand-greenInk/75" />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
+          <span className="text-xs uppercase tracking-[0.3em] text-brand-gold">
+            Standards & Assurance
           </span>
-          <h1
-            style={{
-              fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-              fontSize: "clamp(2rem, 5vw, 3.5rem)",
-              fontWeight: 800,
-              color: "#FFFFFF",
-              marginTop: 16,
-              marginBottom: 20,
-              lineHeight: 1.1,
-              maxWidth: 700,
-            }}
-          >
-            Standards & Certification
+          <h1 className="font-heading text-5xl md:text-7xl text-brand-cream mt-4 leading-[1.05] tracking-tight max-w-4xl">
+            The benchmark for responsible wheat.
           </h1>
-          <p
-            style={{
-              fontSize: "1.1rem",
-              color: "rgba(255,255,255,0.85)",
-              maxWidth: 650,
-              lineHeight: 1.7,
-            }}
-          >
-            The RTRW Production Standard — 14 Principles, 116 Criteria across four pillars,
-            verified exclusively by ISO/IEC 17065 accredited Certification Bodies.
+          <p className="text-lg text-brand-cream/85 max-w-2xl mt-6">
+            A science-based, multi-stakeholder standard underpinned by independent third-party certification and rigorous accreditation.
           </p>
         </div>
       </section>
 
-      {/* Four Pillars */}
-      <section id="pillars" className="section">
-        <div className="container" style={{ padding: "0 24px" }}>
-          <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <span className="badge badge-green">Production Standard</span>
-            <h2
-              style={{
-                fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-                fontWeight: 800,
-                marginTop: 16,
-              }}
-            >
-              The Four Pillars
+      {/* THE STANDARD */}
+      <section data-testid="standard-section" className="py-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-5">
+            <span className="text-xs uppercase tracking-[0.3em] text-brand-green font-semibold">
+              The RTRW Standard
+            </span>
+            <h2 className="font-heading text-4xl md:text-5xl text-brand-greenInk mt-3 mb-6 leading-tight">
+              Principles, criteria and indicators.
             </h2>
-            <div className="divider divider-center" />
-            <p style={{ color: "var(--text-secondary)", maxWidth: 600, margin: "12px auto 0" }}>
-              RTRWF/STD/PS/001/v1.0 — the cornerstone of RTRWF&apos;s standards suite, covering the
-              complete wheat production cycle from site assessment through to farm-gate dispatch.
+            <p className="text-brand-muted leading-relaxed mb-6">
+              The RTRW Standard defines what responsible wheat production looks like — translated into auditable Principles, Criteria and Indicators (P&C&I) that apply across every climate, scale and farming system in the world.
+            </p>
+            <div>
+              <Pill>Version 2.0</Pill>
+              <Pill>Public Review</Pill>
+            </div>
+          </div>
+          <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {principles.map(({ Icon, title, body }, i) => (
+              <div
+                key={i}
+                data-testid={`principle-${i}`}
+                className="border border-brand-rule bg-white p-7 hover:border-brand-green transition-colors"
+              >
+                <Icon className="text-brand-gold mb-3" size={26} />
+                <h4 className="font-heading text-2xl text-brand-greenInk mb-2 leading-tight">
+                  {title}
+                </h4>
+                <p className="text-sm text-brand-muted leading-relaxed">{body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CERTIFICATION TYPES */}
+      <section data-testid="cert-section" className="bg-brand-softGreen py-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <div className="max-w-2xl mb-14">
+            <span className="text-xs uppercase tracking-[0.3em] text-brand-green font-semibold">
+              Certification
+            </span>
+            <h2 className="font-heading text-4xl md:text-5xl text-brand-greenInk mt-3 leading-tight">
+              Pathways tailored to every actor in the wheat chain.
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {certTypes.map((c, i) => {
+              const tones = {
+                green: "bg-brand-green text-brand-cream",
+                gold: "bg-brand-gold text-brand-greenInk",
+                ink: "bg-brand-greenInk text-brand-cream",
+              };
+              const iconTones = {
+                green: "bg-brand-gold/20 text-brand-gold",
+                gold: "bg-brand-greenInk/15 text-brand-greenInk",
+                ink: "bg-brand-gold/20 text-brand-gold",
+              };
+              const tagTones = {
+                green: "text-brand-gold",
+                gold: "text-brand-greenInk/80",
+                ink: "text-brand-gold",
+              };
+              const bodyTones = {
+                green: "text-brand-cream/85",
+                gold: "text-brand-greenInk/85",
+                ink: "text-brand-cream/80",
+              };
+              const checkTones = {
+                green: "text-brand-gold",
+                gold: "text-brand-greenInk",
+                ink: "text-brand-gold",
+              };
+              return (
+                <div
+                  key={i}
+                  data-testid={`cert-type-${i}`}
+                  className={`group relative p-10 ${tones[c.tone]} overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl`}
+                >
+                  <div
+                    className={`absolute top-0 right-0 font-heading text-[180px] leading-none opacity-[0.08] -mt-4 -mr-4 select-none`}
+                  >
+                    0{i + 1}
+                  </div>
+                  <div
+                    className={`relative w-16 h-16 ${iconTones[c.tone]} flex items-center justify-center mb-6 transition-transform group-hover:scale-110`}
+                  >
+                    <c.Icon size={30} strokeWidth={1.5} />
+                  </div>
+                  <div
+                    className={`relative text-[10px] uppercase tracking-[0.25em] font-semibold mb-2 ${tagTones[c.tone]}`}
+                  >
+                    {c.tagline}
+                  </div>
+                  <h3 className="relative font-heading text-3xl mb-4 leading-tight">
+                    {c.title}
+                  </h3>
+                  <p className={`relative text-sm leading-relaxed mb-6 ${bodyTones[c.tone]}`}>
+                    {c.body}
+                  </p>
+                  <ul className="relative space-y-2.5 border-t border-current/15 pt-5">
+                    {c.points.map((p, j) => (
+                      <li key={j} className={`flex items-start gap-2 text-sm ${bodyTones[c.tone]}`}>
+                        <CheckCircle2
+                          size={16}
+                          className={`mt-0.5 flex-shrink-0 ${checkTones[c.tone]}`}
+                        />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-16 max-w-3xl mx-auto">
+            <h3 className="font-heading text-2xl text-brand-greenInk mb-4">
+              Frequently asked about certification
+            </h3>
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="q1" data-testid="faq-1">
+                <AccordionTrigger>
+                  Who can be certified against the RTRW Standard?
+                </AccordionTrigger>
+                <AccordionContent>
+                  Any wheat producer, group, miller, processor or trader operating in compliance with national laws and willing to be audited by an RTRW-licensed Certification Body.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="q2" data-testid="faq-2">
+                <AccordionTrigger>
+                  How long does the certification cycle last?
+                </AccordionTrigger>
+                <AccordionContent>
+                  Certificates are valid for 5 years, with annual surveillance audits and a full re-certification audit before expiry.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="q3" data-testid="faq-3">
+                <AccordionTrigger>
+                  Are smallholders supported?
+                </AccordionTrigger>
+                <AccordionContent>
+                  Yes. Through Group Certification, smallholders certify collectively with shared internal management systems — substantially lowering the cost and complexity of compliance.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+        </div>
+      </section>
+
+      {/* CB ACCREDITATION */}
+      <section data-testid="accreditation-section" className="py-24">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
+          <div className="max-w-2xl mb-14">
+            <span className="text-xs uppercase tracking-[0.3em] text-brand-green font-semibold">
+              CB Accreditation
+            </span>
+            <h2 className="font-heading text-4xl md:text-5xl text-brand-greenInk mt-3 leading-tight">
+              How a Certification Body gets accredited.
+            </h2>
+            <p className="text-brand-muted mt-5">
+              A rigorous, multi-stage process that safeguards the credibility of every RTRW certificate issued worldwide.
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
-              gap: 24,
-            }}
-          >
-            {pillars.map((pillar) => (
-              <div key={pillar.num} className="card" style={{ position: "relative", overflow: "hidden" }}>
-                <div
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: 4,
-                    background:
-                      pillar.num === "01" || pillar.num === "03"
-                        ? "linear-gradient(90deg, var(--green-500), var(--green-300))"
-                        : "linear-gradient(90deg, var(--gold-400), var(--gold-300))",
-                  }}
-                />
-                <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
-                  <div
-                    className="icon-box"
-                    style={{
-                      background:
-                        pillar.num === "01" || pillar.num === "03"
-                          ? "var(--green-50)"
-                          : "var(--gold-50)",
-                      border: "none",
-                    }}
-                  >
-                    {pillar.icon}
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--text-muted)" }}>
-                      Pillar {pillar.num}
-                    </div>
-                    <h3
-                      style={{
-                        fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                        fontSize: "1.05rem",
-                        fontWeight: 700,
-                        margin: 0,
-                      }}
-                    >
-                      {pillar.title}
-                    </h3>
-                  </div>
-                </div>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                  {pillar.items.map((item) => (
-                    <li
-                      key={item}
-                      style={{
-                        padding: "10px 0",
-                        fontSize: "0.875rem",
-                        color: "var(--text-secondary)",
-                        borderBottom: "1px solid var(--border-light)",
-                        display: "flex",
-                        alignItems: "flex-start",
-                        gap: 8,
-                        lineHeight: 1.5,
-                      }}
-                    >
-                      <span style={{ color: "var(--green-400)", flexShrink: 0, marginTop: 2 }}>
-                        •
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Requirement Levels */}
-      <section id="requirement-levels" className="section section-alt">
-        <div className="container" style={{ padding: "0 24px" }}>
-          <div style={{ textAlign: "center", marginBottom: 48 }}>
-            <span className="badge badge-gold">Classification</span>
-            <h2
-              style={{
-                fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-                fontWeight: 800,
-                marginTop: 16,
-              }}
-            >
-              Requirement Levels
-            </h2>
-            <div className="divider divider-center" />
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: 24,
-            }}
-          >
-            {requirementLevels.map((level) => (
+          <div className="relative">
+            <div className="absolute left-8 top-0 bottom-0 w-px bg-brand-gold/40 md:left-1/2" />
+            {accreditationSteps.map((s, i) => (
               <div
-                key={level.code}
-                className="card"
-                style={{
-                  borderTop: `4px solid ${level.color}`,
-                  background: level.bg,
-                  borderColor: level.color,
-                  borderWidth: "1px",
-                  borderTopWidth: "4px",
-                  borderStyle: "solid",
-                }}
+                key={i}
+                data-testid={`accred-step-${i}`}
+                className={`relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-12 ${
+                  i % 2 === 0 ? "" : "md:[&>*:first-child]:order-2"
+                }`}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-                  <span
-                    style={{
-                      padding: "3px 10px",
-                      borderRadius: "var(--radius-full)",
-                      fontSize: "0.75rem",
-                      fontWeight: 800,
-                      background: level.color,
-                      color: "#FFFFFF",
-                      letterSpacing: "0.04em",
-                    }}
-                  >
-                    {level.code}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: "1rem",
-                      fontWeight: 700,
-                      color: level.color,
-                      fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                    }}
-                  >
-                    {level.label}
-                  </span>
+                <div className="md:text-right md:pr-12 pl-20 md:pl-0">
+                  <div className="font-heading text-6xl text-brand-gold">{s.n}</div>
+                  <h4 className="font-heading text-2xl text-brand-greenInk mt-1">{s.t}</h4>
                 </div>
-                <p
-                  style={{
-                    fontSize: "0.875rem",
-                    color: "var(--text-secondary)",
-                    lineHeight: 1.6,
-                    marginBottom: 16,
-                  }}
-                >
-                  {level.definition}
-                </p>
-                <div
-                  style={{
-                    padding: "8px 12px",
-                    borderRadius: "var(--radius-sm)",
-                    background: "rgba(255,255,255,0.6)",
-                    fontSize: "0.8rem",
-                    fontWeight: 600,
-                    color: level.color,
-                  }}
-                >
-                  Threshold: {level.threshold}
+                <div className="md:pl-12 pl-20 relative">
+                  <div className="absolute left-7 md:left-[-9px] top-2 w-4 h-4 bg-brand-green border-4 border-brand-cream" />
+                  <p className="text-brand-muted leading-relaxed">{s.d}</p>
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Standards Suite Table */}
-      <section id="standards-suite" className="section">
-        <div className="container" style={{ padding: "0 24px" }}>
-          <div style={{ textAlign: "center", marginBottom: 48 }}>
-            <span className="badge badge-green">Complete Framework</span>
-            <h2
-              style={{
-                fontFamily: "var(--font-outfit, Outfit, sans-serif)",
-                fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-                fontWeight: 800,
-                marginTop: 16,
-              }}
+          <div className="bg-brand-green text-brand-cream p-10 mt-12 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <Award size={36} className="text-brand-gold" />
+              <div>
+                <h4 className="font-heading text-2xl">
+                  Interested in becoming an RTRW-licensed CB?
+                </h4>
+                <p className="text-brand-cream/80 text-sm mt-1">
+                  Request the full accreditation package from our secretariat.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/contact"
+              data-testid="accred-contact-cta"
+              className="bg-brand-gold text-brand-greenInk px-8 py-4 font-medium hover:bg-brand-cream transition-colors"
             >
-              RTRWF Standards Suite
-            </h2>
-            <div className="divider divider-center" />
-          </div>
-
-          <div style={{ overflowX: "auto" }}>
-            <table className="data-table" id="standards-suite-table">
-              <thead>
-                <tr>
-                  <th>Tier</th>
-                  <th>Document</th>
-                  <th>Reference</th>
-                  <th>Scope</th>
-                </tr>
-              </thead>
-              <tbody>
-                {standardsSuite.map((row) => (
-                  <tr key={row.reference}>
-                    <td>
-                      <TierBadge tier={row.tier} />
-                    </td>
-                    <td style={{ fontWeight: 600, color: "var(--text-primary)" }}>{row.document}</td>
-                    <td
-                      style={{
-                        fontFamily: "monospace",
-                        fontSize: "0.8rem",
-                        color: "var(--text-muted)",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {row.reference}
-                    </td>
-                    <td>{row.scope}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+              Contact Us
+            </Link>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
