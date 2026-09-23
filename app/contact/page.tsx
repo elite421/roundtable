@@ -76,13 +76,9 @@ export default function Contact() {
                     Secretariat Office
                   </h4>
                   <p className="text-sm text-brand-muted leading-relaxed mt-1">
-                    Round Table On Responsible Wheat (RTRW) Foundation
+                    Round Table On Responsible Wheat Foundation
                     <br />
-                    Global HQ, Archna Arcade, Vikas Bhawan Road
-                    <br />
-                    Patkhauli, Khalilabad, District Sant Kabir Nagar
-                    <br />
-                    Uttar Pradesh, India - 272175
+                    CIN : U88900UP2026NPL247962
                   </p>
                 </div>
               </div>

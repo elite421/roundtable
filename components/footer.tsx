@@ -74,7 +74,9 @@ export default function Footer() {
             <li className="flex items-start gap-2">
               <MapPin size={16} className="mt-0.5 text-brand-gold flex-shrink-0" />
               <span>
-                Archna Arcade, Vikas Bhawan Road, Patkhauli, Khalilabad, Sant Kabir Nagar, Uttar Pradesh, India - 272175
+                Round Table On Responsible Wheat Foundation
+                <br />
+                CIN : U88900UP2026NPL247962
               </span>
             </li>
             <li className="flex items-start gap-2">
